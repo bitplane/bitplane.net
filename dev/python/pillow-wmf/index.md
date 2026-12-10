@@ -1,36 +1,29 @@
 # pillow-wmf
 
-A Windows Metafile reader/writer/renderer for Pillow.
+Open Windows Metafiles (WMF) and Enhanced Metafiles (EMF) with Pillow.
 
-Like in the old Windows days, a GDI backend draws graphics and can also record
-actions to a Windows Metafile. Rasterizing one of these WMFs is just a matter
-of playing it back, which produces a Pillow Image.
-
-## Links
-
-* [🏠 home](https://bitplane.net/dev/python/pillow-wmf)
-* [😺 source](https://github.com/bitplane/pillow-wmf)
-* [🐍 pypi](https://pypi.org/project/pillow-wmf)
-
-## Usage
+```sh
+pip install pillow-wmf
+```
 
 ```python
 from PIL import Image
-import pillow_wmf  # registers the WMF loader ahead of Pillow's built-in stub
+import pillow_wmf  # registers the WMF and EMF loader
 
 with Image.open("drawing.wmf") as image:
     image.load(size=(640, 480))
     image.save("drawing.png")
 ```
 
+Omit the `load()` call to use the default size. An EMF is fitted to the
+requested size through its picture frame, as `PlayEnhMetaFile` does, and by
+default is drawn at the frame's size in its reference-device pixels. EMF+
+(GDI+) drawing is not rendered; files with a GDI fallback draw that instead.
+A WMF that carries an intact embedded EMF, as `GetWinMetaFileBits` writes
+it, renders that EMF instead of its records, as `SetWinMetaFileBits` would.
+Records that cannot yet be drawn exactly raise rather than produce partial art.
+
 ## License
 
-pillow-wmf is WTFPL with one additional clause:
-
-1. Don't blame me.
-
-Fonts have their own licenses, rip them out if you don't want to comply:
-
-* [Wingdings fallback (OFL-1.1)](src/pillow_wmf/fonts/OFL.txt)
-* [Wine Symbol (LGPL-2.1-or-later)](src/pillow_wmf/fonts/symbol/COPYING.LIB)
-
+[Code](LICENSE.md) · [Wingdings fallback](src/pillow_wmf/fonts/OFL.txt) ·
+[Wine Symbol](src/pillow_wmf/fonts/symbol/COPYING.LIB)
