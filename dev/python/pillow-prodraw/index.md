@@ -3,7 +3,9 @@
 A [Pillow](https://pillow.readthedocs.io/) plugin that opens documents and
 clips from Professional Draw, Gold Disk's vector drawing program for the Amiga.
 
-![A sunset drawn in Professional Draw 3.03 and opened with this plugin](https://bitplane.net/dev/python/pillow-prodraw/sunset.png)
+[![A sunset drawn in Professional Draw 3.03 and opened with this plugin](https://bitplane.net/dev/python/pillow-prodraw/sunset.png)](https://youtu.be/uVoIl3bo5z4)
+
+[Watch it being drawn](https://youtu.be/uVoIl3bo5z4) in Professional Draw, on an emulated Amiga.
 
 ```bash
 pip install pillow-prodraw

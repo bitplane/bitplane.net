@@ -41,7 +41,10 @@ length 0. A file is a palette followed by any number of named drawings:
 PDraw's reader (0x70438, objects at 0x70c22) takes the chunks of a clip or object
 in any order and skips unknown ones. If either box of an object is missing, DATA
 is relative to the clip, not DBOX. A colour index that isn't in the palette is
-black. A closed path's first knot takes its handles from the last one.
+black. A closed path's first and last knots share handles: the incoming one
+from the last knot and the outgoing one from the first. An object of an unknown
+type is kept, but draws nothing; a few real clips have some, with `OBJ ` as
+their type.
 
 A clip starts at 0, 0, so its boxes give its size. PDraw writes VBOX without the
 handles, but doesn't mind if they're in it.
@@ -91,6 +94,12 @@ count, then 4 byte kerning pairs, which aren't used here. Colour lists aren't op
 
 ## Printing
 
+- An object of an unknown type strokes whatever path was left over from the one
+  before it, which is an accident of the PostScript and isn't copied here.
+- PDraw 3.03 drops colours whose names repeat, so later ones print black. ExpertDraw
+  wrote files like that. They keep their colours here.
+- The fonts that came with 1.0 don't mark the contours of a letter as one shape, so
+  3.03 fills in the holes, and so does this.
 - Fills are even-odd. A compound shape is one path, painted with its first
   contour's fill and line.
 - A width of 0 means no line.
@@ -179,6 +188,8 @@ indexes at 60 and 62.
 Version 1 leaves its first nine colours out of the palette: Black, Grey 87%, 73%,
 60%, 47%, 33%, 20%, 7% and White, at levels 0, 2, 4, 6, 8, 10, 12, 14 and 15. PDraw
 3.03 has "Grey 07%" instead, so it prints Grey 7% as the magenta that's in its place.
+The German version calls black and white "Schwarz" and "Weiß", which 3.03 in English
+doesn't know, so it prints them in other colours. Its names for the greys are **?**
 
 PSGR: u16 7 = ellipse, 8 = Bezier, 9 = grid, u16 knot count, geometry as in clip
 DATA without its count, then 32 byte names of the line and fill colours, and in
