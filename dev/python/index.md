@@ -19,6 +19,12 @@ that's a fair comment.
 
 ## 📦 Apps
 
+* 🖼️ [pillow-drawstudio](pillow-prodraw) -
+  loading Amiga Professional Draw files in Pillow
+* 🖼️ [pillow-drawstudio](pillow-drawstudio) -
+  another Amiga drawing program
+* 🖼️ [pillow-imagemaster](pillow-imagemaster) -
+  yet more old Amiga files loading in pillow
 * 🖼️ [pillow-wmf](pillow-wmf) -
   loading Windows Metafiles in pure Python
 * 🆘 [winhlp](winhlp) -
